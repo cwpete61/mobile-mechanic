@@ -16,14 +16,14 @@ const Navbar = () => {
             </div>
             <span className="font-bold text-xl text-slate-900 tracking-tight">Mechanic<span className="text-indigo-600">Now</span></span>
           </div>
-          
+
           <div className="hidden md:flex items-center space-x-8">
             <a href="#services" className="text-slate-600 hover:text-indigo-600 font-medium transition-colors">Services</a>
             <a href="#how-it-works" className="text-slate-600 hover:text-indigo-600 font-medium transition-colors">How it Works</a>
             <a href="#reviews" className="text-slate-600 hover:text-indigo-600 font-medium transition-colors">Reviews</a>
-            <button className="bg-indigo-600 text-white px-5 py-2.5 rounded-xl font-medium hover:bg-indigo-700 transition-all shadow-lg shadow-indigo-200 hover:shadow-indigo-300 active:scale-95">
+            <a href="#contact" className="inline-flex items-center justify-center bg-indigo-600 text-white px-5 py-2.5 rounded-xl font-medium hover:bg-indigo-700 transition-all shadow-lg shadow-indigo-200 hover:shadow-indigo-300 active:scale-95">
               Book Now
-            </button>
+            </a>
           </div>
 
           <div className="md:hidden flex items-center">
@@ -36,7 +36,7 @@ const Navbar = () => {
 
       {/* Mobile menu */}
       {isOpen && (
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           className="md:hidden bg-white border-b border-slate-100 absolute w-full"
@@ -45,9 +45,9 @@ const Navbar = () => {
             <a href="#services" className="block px-3 py-3 rounded-lg text-base font-medium text-slate-600 hover:bg-slate-50 hover:text-indigo-600">Services</a>
             <a href="#how-it-works" className="block px-3 py-3 rounded-lg text-base font-medium text-slate-600 hover:bg-slate-50 hover:text-indigo-600">How it Works</a>
             <a href="#reviews" className="block px-3 py-3 rounded-lg text-base font-medium text-slate-600 hover:bg-slate-50 hover:text-indigo-600">Reviews</a>
-            <button className="w-full mt-4 bg-indigo-600 text-white px-5 py-3 rounded-xl font-medium hover:bg-indigo-700 shadow-lg shadow-indigo-200">
+            <a href="#contact" onClick={() => setIsOpen(false)} className="block text-center w-full mt-4 bg-indigo-600 text-white px-5 py-3 rounded-xl font-medium hover:bg-indigo-700 shadow-lg shadow-indigo-200">
               Book Appointment
-            </button>
+            </a>
           </div>
         </motion.div>
       )}
@@ -61,7 +61,7 @@ const Hero = () => {
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6 }}
@@ -74,18 +74,18 @@ const Hero = () => {
               Available for same-day service
             </div>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-slate-900 leading-[1.1] tracking-tight mb-6">
-              Expert Car Repair, <br/>
+              Expert Car Repair, <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-violet-600">Right in Your Driveway.</span>
             </h1>
             <p className="text-lg text-slate-600 mb-8 max-w-lg leading-relaxed">
               Skip the repair shop waiting room. Our certified mechanics come to your home or office to fix your car while you get on with your day.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <button className="bg-indigo-600 text-white px-8 py-4 rounded-xl font-semibold hover:bg-indigo-700 transition-all shadow-xl shadow-indigo-200 hover:shadow-indigo-300 hover:-translate-y-1 flex items-center justify-center gap-2">
+              <a href="#contact" className="bg-indigo-600 text-white px-8 py-4 rounded-xl font-semibold hover:bg-indigo-700 transition-all shadow-xl shadow-indigo-200 hover:shadow-indigo-300 hover:-translate-y-1 flex items-center justify-center gap-2">
                 Get a Free Quote <ArrowRight className="h-5 w-5" />
-              </button>
+              </a>
               <button className="bg-white text-slate-700 border border-slate-200 px-8 py-4 rounded-xl font-semibold hover:bg-slate-50 transition-all hover:border-slate-300 flex items-center justify-center gap-2">
-                <Phone className="h-5 w-5 text-slate-400" /> (555) 123-4567
+                <Phone className="h-5 w-5 text-slate-400" /> (787) 639-6678
               </button>
             </div>
             <div className="mt-10 flex items-center gap-6 text-sm text-slate-500 font-medium">
@@ -100,21 +100,21 @@ const Hero = () => {
               </div>
             </div>
           </motion.div>
-          
-          <motion.div 
+
+          <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6, delay: 0.2 }}
             className="relative"
           >
             <div className="absolute -inset-4 bg-gradient-to-r from-indigo-500 to-violet-500 rounded-3xl blur-2xl opacity-20"></div>
-            <img 
-              src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?q=80&w=1000&auto=format&fit=crop" 
-              alt="Mechanic working on car" 
+            <img
+              src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?q=80&w=1000&auto=format&fit=crop"
+              alt="Mechanic working on car"
               className="relative rounded-2xl shadow-2xl border border-white/20 w-full object-cover aspect-[4/3]"
               referrerPolicy="no-referrer"
             />
-            
+
             {/* Floating Card */}
             <div className="absolute -bottom-6 -left-6 bg-white p-4 rounded-xl shadow-xl border border-slate-100 max-w-xs hidden sm:block">
               <div className="flex items-center gap-3 mb-2">
@@ -135,7 +135,7 @@ const Hero = () => {
 };
 
 const ServiceCard = ({ icon: Icon, title, description, price }: { icon: any, title: string, description: string, price: string }) => (
-  <motion.div 
+  <motion.div
     whileHover={{ y: -5 }}
     className="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300"
   >
@@ -198,13 +198,15 @@ const Services = () => {
           <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Professional Services at Your Doorstep</h2>
           <p className="text-lg text-slate-600">We handle 85% of car repairs right in your driveway. No towing, no waiting rooms, no hassle.</p>
         </div>
-        
+
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {services.map((service, index) => (
-            <ServiceCard key={index} {...service} />
+            <div key={index}>
+              <ServiceCard {...service} />
+            </div>
           ))}
         </div>
-        
+
         <div className="mt-12 text-center">
           <button className="inline-flex items-center gap-2 text-indigo-600 font-semibold hover:text-indigo-700 transition-colors">
             View all services <ArrowRight className="h-4 w-4" />
@@ -243,7 +245,7 @@ const HowItWorks = () => {
             <p className="text-slate-400 text-lg mb-12 leading-relaxed">
               We've reimagined the auto repair experience to be transparent, convenient, and customer-focused. No more mystery pricing or days without your car.
             </p>
-            
+
             <div className="space-y-10">
               {steps.map((step, index) => (
                 <div key={index} className="flex gap-6">
@@ -258,12 +260,12 @@ const HowItWorks = () => {
               ))}
             </div>
           </div>
-          
+
           <div className="relative">
             <div className="absolute inset-0 bg-indigo-600 blur-3xl opacity-20 rounded-full"></div>
-            <img 
-              src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?q=80&w=1000&auto=format&fit=crop" 
-              alt="Mechanic checking engine" 
+            <img
+              src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?q=80&w=1000&auto=format&fit=crop"
+              alt="Mechanic checking engine"
               className="relative rounded-2xl shadow-2xl border border-slate-700 w-full"
               referrerPolicy="no-referrer"
             />
@@ -346,7 +348,7 @@ const Footer = () => {
               Modern mobile auto repair service bringing the shop to you. Licensed, insured, and certified mechanics.
             </p>
           </div>
-          
+
           <div>
             <h4 className="text-white font-bold mb-4">Services</h4>
             <ul className="space-y-2 text-sm">
@@ -356,7 +358,7 @@ const Footer = () => {
               <li><a href="#" className="hover:text-indigo-400 transition-colors">Battery</a></li>
             </ul>
           </div>
-          
+
           <div>
             <h4 className="text-white font-bold mb-4">Company</h4>
             <ul className="space-y-2 text-sm">
@@ -366,17 +368,17 @@ const Footer = () => {
               <li><a href="#" className="hover:text-indigo-400 transition-colors">Terms of Service</a></li>
             </ul>
           </div>
-          
+
           <div>
             <h4 className="text-white font-bold mb-4">Contact</h4>
             <ul className="space-y-2 text-sm">
-              <li className="flex items-center gap-2"><Phone className="h-4 w-4" /> (555) 123-4567</li>
+              <li className="flex items-center gap-2"><Phone className="h-4 w-4" /> (787) 639-6678</li>
               <li className="flex items-center gap-2"><MapPin className="h-4 w-4" /> Serving Greater Metro Area</li>
               <li className="flex items-center gap-2"><Clock className="h-4 w-4" /> Mon-Sun: 7am - 8pm</li>
             </ul>
           </div>
         </div>
-        
+
         <div className="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-sm text-slate-500">© 2025 MechanicNow. All rights reserved.</p>
           <div className="flex gap-4">
@@ -408,7 +410,7 @@ const ContactSection = () => {
             <p className="text-lg text-slate-600 mb-8">
               Fill out the form to request a quote or schedule an appointment. We'll get back to you within 15 minutes during business hours.
             </p>
-            
+
             <div className="space-y-6">
               <div className="flex items-start gap-4">
                 <div className="bg-indigo-100 p-3 rounded-lg text-indigo-600">
@@ -416,11 +418,11 @@ const ContactSection = () => {
                 </div>
                 <div>
                   <h3 className="font-bold text-slate-900">Call or Text Us</h3>
-                  <p className="text-slate-600">(555) 123-4567</p>
+                  <p className="text-slate-600">(787) 639-6678</p>
                   <p className="text-sm text-slate-500">Mon-Sun: 7am - 8pm</p>
                 </div>
               </div>
-              
+
               <div className="flex items-start gap-4">
                 <div className="bg-indigo-100 p-3 rounded-lg text-indigo-600">
                   <MapPin className="h-6 w-6" />
@@ -439,34 +441,52 @@ const ContactSection = () => {
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="block text-sm font-medium text-slate-700 mb-1">First Name</label>
-                  <input type="text" className="w-full px-4 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all" placeholder="John" />
+                  <input type="text" name="firstName" required className="w-full px-4 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all" placeholder="John" />
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-slate-700 mb-1">Last Name</label>
-                  <input type="text" className="w-full px-4 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all" placeholder="Doe" />
+                  <input type="text" name="lastName" required className="w-full px-4 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all" placeholder="Doe" />
                 </div>
               </div>
-              
+
+              <div>
+                <label className="block text-sm font-medium text-slate-700 mb-1">Email Address</label>
+                <input type="email" name="email" required className="w-full px-4 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all" placeholder="john.doe@example.com" />
+              </div>
+
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-1">Phone Number</label>
-                <input type="tel" className="w-full px-4 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all" placeholder="(555) 123-4567" />
+                <input type="tel" name="phone" required className="w-full px-4 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all" placeholder="(787) 639-6678" />
+              </div>
+
+              <div className="grid grid-cols-3 gap-4">
+                <div>
+                  <label className="block text-sm font-medium text-slate-700 mb-1">Year</label>
+                  <input type="text" name="carYear" required className="w-full px-4 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all" placeholder="2018" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-slate-700 mb-1">Make</label>
+                  <input type="text" name="carMake" required className="w-full px-4 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all" placeholder="Honda" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-slate-700 mb-1">Model</label>
+                  <input type="text" name="carModel" required className="w-full px-4 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all" placeholder="Civic" />
+                </div>
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">Vehicle Info</label>
-                <input type="text" className="w-full px-4 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all" placeholder="Year, Make, Model (e.g. 2018 Honda Civic)" />
+                <div className="flex justify-between mb-1">
+                  <label className="block text-sm font-medium text-slate-700">Description of Issue</label>
+                  <span className="text-xs text-slate-400">Max 500 characters</span>
+                </div>
+                <textarea name="description" maxLength={500} className="w-full px-4 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all h-24 resize-none" placeholder="Describe the issue or service needed..."></textarea>
               </div>
 
-              <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">Service Needed</label>
-                <textarea className="w-full px-4 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all h-24 resize-none" placeholder="Describe the issue or service needed..."></textarea>
-              </div>
-
-              <button className="w-full bg-indigo-600 text-white py-3 rounded-xl font-bold hover:bg-indigo-700 transition-all shadow-lg shadow-indigo-200">
-                Request Appointment
+              <button type="submit" className="w-full bg-indigo-600 text-white py-3 rounded-xl font-bold hover:bg-indigo-700 transition-all shadow-lg shadow-indigo-200 mt-4">
+                Get Your Free Quote
               </button>
               <p className="text-xs text-center text-slate-400 mt-4">
-                No payment required until service is complete.
+                We'll contact you shortly. No payment required until service is complete.
               </p>
             </form>
           </div>
@@ -476,9 +496,21 @@ const ContactSection = () => {
   );
 };
 
+const MobileCTA = () => (
+  <div className="fixed bottom-0 left-0 right-0 p-4 bg-white/90 backdrop-blur-md border-t border-slate-200 md:hidden z-50 shadow-[0_-4px_20px_-5px_rgba(0,0,0,0.1)]">
+    <a
+      href="tel:17876396678"
+      className="flex items-center justify-center w-full bg-green-500 text-white py-3.5 rounded-xl font-bold text-lg hover:bg-green-600 transition-colors shadow-lg shadow-green-200 active:scale-[0.98]"
+    >
+      <Phone className="h-6 w-6 mr-2 animate-bounce" />
+      Call Now for Quote
+    </a>
+  </div>
+);
+
 export default function App() {
   return (
-    <div className="min-h-screen bg-white font-sans text-slate-900 selection:bg-indigo-100 selection:text-indigo-900">
+    <div className="min-h-screen bg-white font-sans text-slate-900 selection:bg-indigo-100 selection:text-indigo-900 pb-24 md:pb-0">
       <Navbar />
       <main>
         <Hero />
@@ -488,6 +520,7 @@ export default function App() {
         <ContactSection />
       </main>
       <Footer />
+      <MobileCTA />
     </div>
   );
 }
