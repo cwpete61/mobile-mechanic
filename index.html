@@ -1,498 +1,1627 @@
-<!doctype html>
-<html lang="en" class="scroll-smooth">
-  <head>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mobile Mechanic Pro</title>
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-  </head>
-  <body class="bg-white font-sans text-slate-900 selection:bg-indigo-100 selection:text-indigo-900">
-    
-    <!-- Navbar -->
-    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md border-b border-slate-200">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex justify-between h-16 items-center">
-          <div class="flex-shrink-0 flex items-center gap-2">
-            <div class="bg-indigo-600 p-2 rounded-lg">
-              <i data-lucide="wrench" class="h-6 w-6 text-white"></i>
+    <title>JJ Logistics Mobile Mechanics — Truck Repair On The Road</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap"
+        rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --white: #ffffff;
+            --off: #f7f8fa;
+            --bg2: #f0f3f8;
+            --border: #e4e8f0;
+            --text: #0f1623;
+            --sub: #5a6478;
+            --muted: #9aa3b5;
+            --blue: #8b0000;
+            --blue-light: #fbecec;
+            --blue-mid: #b22222;
+            --orange: #f05a1a;
+            --orange-light: #fff2ec;
+            --green: #15a362;
+            --green-light: #e6f7ef;
+            --yellow: #f5b800;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--white);
+            color: var(--text);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* ── NAV ── */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            padding: 0 5vw;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-inner {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--text);
+            letter-spacing: -0.01em;
+        }
+
+        .nav-logo span {
+            color: var(--blue);
+        }
+
+        .nav-logo sub {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.6rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--muted);
+            vertical-align: middle;
+            margin-left: 0.3rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--sub);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--text);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .nav-phone {
+            font-size: 0.875rem;
+            font-weight: 700;
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .nav-cta {
+            background: #25D366;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 0.6rem 1.25rem;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.875rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.15s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-cta:hover {
+            background: #128C7E;
+            transform: translateY(-1px);
+        }
+
+        /* ── HERO ── */
+        .hero {
+            padding: 130px 5vw 80px;
+            background: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg-circle {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero-bg-circle.c1 {
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, #fbecec 0%, transparent 70%);
+            top: -200px;
+            right: -100px;
+            opacity: 0.7;
+        }
+
+        .hero-bg-circle.c2 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, #fff2ec 0%, transparent 70%);
+            bottom: -100px;
+            left: 10%;
+            opacity: 0.8;
+        }
+
+        .hero-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--green-light);
+            border: 1px solid #a8e6c8;
+            border-radius: 100px;
+            padding: 0.35rem 1rem;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--green);
+            letter-spacing: 0.02em;
+            margin-bottom: 1.5rem;
+            animation: fadeUp 0.5s ease both;
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--green);
+            animation: pulse 1.8s ease-in-out infinite;
+        }
+
+        h1 {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(2.8rem, 5.5vw, 5rem);
+            font-weight: 800;
+            line-height: 1.05;
+            letter-spacing: -0.03em;
+            color: var(--text);
+            animation: fadeUp 0.55s 0.05s ease both;
+        }
+
+        h1 .accent {
+            color: var(--blue);
+        }
+
+        h1 .line2 {
+            display: block;
+        }
+
+        .hero-desc {
+            margin-top: 1.4rem;
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: var(--sub);
+            max-width: 460px;
+            animation: fadeUp 0.55s 0.1s ease both;
+        }
+
+        .hero-actions {
+            margin-top: 2rem;
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            align-items: center;
+            animation: fadeUp 0.55s 0.15s ease both;
+        }
+
+        .btn-primary {
+            background: var(--blue);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            padding: 0.875rem 2rem;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+            box-shadow: 0 4px 16px rgba(139, 0, 0, 0.25);
+        }
+
+        .btn-primary:hover {
+            background: #660000;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(139, 0, 0, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text);
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            padding: 0.875rem 1.75rem;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: border-color 0.2s, color 0.2s;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--blue);
+            color: var(--blue);
+        }
+
+        .hero-trust {
+            margin-top: 2.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            animation: fadeUp 0.55s 0.2s ease both;
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--sub);
+        }
+
+        .trust-item .icon {
+            font-size: 1rem;
+        }
+
+        .trust-divider {
+            width: 1px;
+            height: 18px;
+            background: var(--border);
+        }
+
+        /* HERO VISUAL */
+        .hero-visual {
+            position: relative;
+            animation: fadeIn 0.8s 0.2s ease both;
+        }
+
+        .hero-card-main {
+            background: var(--off);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-card-main::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--blue), #b22222);
+            border-radius: 20px 20px 0 0;
+        }
+
+        .card-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 1rem;
+        }
+
+        .truck-svg-wrap img {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            object-fit: cover;
+            aspect-ratio: 2/1;
+        }
+
+        .dispatch-card {
+            position: absolute;
+            bottom: -20px;
+            left: -20px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1rem 1.25rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            min-width: 220px;
+        }
+
+        .dispatch-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: var(--blue);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .dispatch-label {
+            font-size: 0.72rem;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .dispatch-val {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--text);
+        }
+
+        .eta-card {
+            position: absolute;
+            top: -16px;
+            right: -16px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 0.9rem 1.2rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            min-width: 110px;
+        }
+
+        .eta-num {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--orange);
+            line-height: 1;
+        }
+
+        .eta-label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--muted);
+            margin-top: 0.2rem;
+        }
+
+        /* ── STATS STRIP ── */
+        .stats-strip {
+            background: var(--text);
+            padding: 0;
+        }
+
+        .stats-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .stat-block {
+            padding: 2.2rem 2rem;
+            border-right: 1px solid rgba(255, 255, 255, 0.08);
+            text-align: center;
+        }
+
+        .stat-block:last-child {
+            border-right: none;
+        }
+
+        .stat-n {
+            font-family: 'Syne', sans-serif;
+            font-size: 2.4rem;
+            font-weight: 800;
+            color: #fff;
+            line-height: 1;
+        }
+
+        .stat-n span {
+            color: var(--blue);
+        }
+
+        .stat-d {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.45);
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            margin-top: 0.4rem;
+        }
+
+        /* ── SECTION COMMONS ── */
+        .section {
+            padding: 100px 5vw;
+        }
+
+        .section-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: var(--blue);
+            color: #fff;
+            border-radius: 100px;
+            padding: 0.3rem 0.9rem;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .section-tag.orange {
+            background: var(--orange-light);
+            color: var(--orange);
+        }
+
+        .section-tag.green {
+            background: var(--green-light);
+            color: var(--green);
+        }
+
+        h2 {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(2rem, 4vw, 3.2rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            color: var(--text);
+        }
+
+        h2 .accent {
+            color: var(--blue);
+        }
+
+        .section-sub {
+            margin-top: 0.8rem;
+            font-size: 1rem;
+            line-height: 1.7;
+            color: var(--sub);
+            max-width: 500px;
+        }
+
+        /* ── SERVICES ── */
+        .services-bg {
+            background: var(--off);
+        }
+
+        .services-grid {
+            margin-top: 3rem;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.25rem;
+        }
+
+        .service-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.8rem;
+            transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+            cursor: default;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--blue), #b22222);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 48px rgba(139, 0, 0, 0.1);
+            border-color: var(--blue-mid);
+        }
+
+        .service-card:hover::after {
+            transform: scaleX(1);
+        }
+
+        .svc-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: var(--blue);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .service-card h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+        }
+
+        .service-card p {
+            font-size: 0.875rem;
+            line-height: 1.65;
+            color: var(--sub);
+        }
+
+        /* ── HOW IT WORKS ── */
+        .process-grid {
+            margin-top: 3rem;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            position: relative;
+        }
+
+        .process-connector {
+            position: absolute;
+            top: 32px;
+            left: calc(12.5% + 16px);
+            right: calc(12.5% + 16px);
+            height: 2px;
+            background: linear-gradient(90deg, var(--blue-mid), var(--border));
+            border-radius: 2px;
+        }
+
+        .process-step {
+            text-align: left;
+        }
+
+        .step-circle {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: var(--blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Syne', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 1.2rem;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 4px 16px rgba(139, 0, 0, 0.3);
+        }
+
+        .process-step:not(:first-child) .step-circle {
+            background: var(--white);
+            border: 2px solid var(--blue-mid);
+            color: var(--blue);
+            box-shadow: none;
+        }
+
+        .process-step h4 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 0.4rem;
+        }
+
+        .process-step p {
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: var(--sub);
+        }
+
+        /* ── WHY US ── */
+        .why-grid {
+            margin-top: 3rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .why-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .why-row {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+            padding: 1.2rem;
+            border-radius: 12px;
+            border: 1px solid transparent;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .why-row:hover {
+            border-color: var(--border);
+            background: var(--off);
+        }
+
+        .why-icon-box {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: var(--blue);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .why-row h4 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 0.3rem;
+        }
+
+        .why-row p {
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: var(--sub);
+        }
+
+        .coverage-panel {
+            background: var(--off);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2rem;
+        }
+
+        .coverage-panel h3 {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 0.4rem;
+        }
+
+        .coverage-panel .desc {
+            font-size: 0.85rem;
+            color: var(--sub);
+            margin-bottom: 1.5rem;
+        }
+
+        .route-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .route-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 0.75rem 1rem;
+        }
+
+        .route-badge {
+            font-size: 0.7rem;
+            font-weight: 800;
+            padding: 0.25rem 0.6rem;
+            border-radius: 6px;
+            flex-shrink: 0;
+        }
+
+        .route-badge.primary {
+            background: var(--blue);
+            color: #fff;
+        }
+
+        .route-badge.ext {
+            background: var(--orange-light);
+            color: var(--orange);
+        }
+
+        .route-name {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text);
+            flex: 1;
+        }
+
+        .route-time {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--green);
+        }
+
+        .radius-badge {
+            margin-top: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.8rem;
+            color: var(--sub);
+            font-weight: 500;
+        }
+
+        .radius-badge::before {
+            content: '📍';
+            font-size: 0.9rem;
+        }
+
+        /* ── TESTIMONIALS ── */
+        .reviews-bg {
+            background: var(--off);
+        }
+
+        .reviews-grid {
+            margin-top: 3rem;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.25rem;
+        }
+
+        .review-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.8rem;
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+
+        .review-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.07);
+        }
+
+        .review-stars {
+            color: var(--yellow);
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+        }
+
+        .review-card p {
+            font-size: 0.9rem;
+            line-height: 1.7;
+            color: var(--sub);
+            margin-bottom: 1.4rem;
+        }
+
+        .reviewer {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .rev-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--blue);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Syne', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .rev-name {
+            font-size: 0.875rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .rev-role {
+            font-size: 0.75rem;
+            color: var(--muted);
+        }
+
+        /* ── CTA ── */
+        .cta-section {
+            padding: 80px 5vw;
+        }
+
+        .cta-box {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--text);
+            border-radius: 24px;
+            padding: 4rem 4vw;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            flex-wrap: wrap;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-box::before {
+            content: '';
+            position: absolute;
+            top: -80px;
+            right: -80px;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(139, 0, 0, 0.3) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .cta-box::after {
+            content: '';
+            position: absolute;
+            bottom: -60px;
+            left: 20%;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(240, 90, 26, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .cta-text {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 100px;
+            padding: 0.3rem 0.9rem;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #fff;
+            margin-bottom: 1rem;
+        }
+
+        .cta-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-phone-btn {
+            background: var(--blue);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            padding: 1rem 2.2rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: transform 0.2s;
+            box-shadow: 0 4px 16px rgba(139, 0, 0, 0.3);
+        }
+
+        .cta-text-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 1rem 2.2rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-decoration: none;
+            backdrop-filter: blur(10px);
+            transition: background 0.2s;
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            background: var(--white);
+            border-top: 1px solid var(--border);
+            padding: 60px 5vw 30px;
+        }
+
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer-brand-name {
+            margin-bottom: 1.2rem;
+        }
+
+        .footer-tagline {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: var(--sub);
+            margin-bottom: 1.5rem;
+        }
+
+        .cert-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+
+        .cert-badge {
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0.3rem 0.6rem;
+            background: var(--off);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            color: var(--muted);
+        }
+
+        footer h5 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 1.5rem;
+        }
+
+        footer ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        footer ul a {
+            font-size: 0.875rem;
+            color: var(--sub);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        footer ul a:hover {
+            color: var(--blue);
+        }
+
+        .contact-line {
+            display: flex;
+            gap: 0.8rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .ci {
+            font-size: 1rem;
+            color: var(--blue);
+        }
+
+        .contact-line p {
+            font-size: 0.875rem;
+            line-height: 1.5;
+            color: var(--sub);
+        }
+
+        .contact-line p strong {
+            color: var(--text);
+        }
+
+        .footer-bottom {
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            color: var(--muted);
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        /* ── ANIMATIONS ── */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.4;
+                transform: scale(0.8);
+            }
+        }
+
+        .mobile-sticky-cta {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #064e3b;
+            color: #ffffff;
+            text-align: center;
+            padding: 1.15rem;
+            font-size: 1.15rem;
+            font-weight: 800;
+            text-decoration: none;
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 1024px) {
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stats-inner {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .process-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .process-connector {
+                display: none;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding-bottom: 74px; /* Space for the sticky button */
+            }
+
+            .nav-logo img {
+                height: 22px !important;
+            }
+
+            .footer-brand-name img {
+                height: 25px !important;
+            }
+
+            .mobile-sticky-cta {
+                display: flex;
+            }
+
+            .hero {
+                padding: 100px 5vw 60px;
+                text-align: center;
+            }
+
+            .hero-desc {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-actions {
+                justify-content: center;
+            }
+
+            .hero-trust {
+                justify-content: center;
+            }
+
+            h1 {
+                font-size: 11vw;
+            }
+
+            h2 {
+                font-size: 2.2rem;
+            }
+
+            .hero-inner {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-visual {
+                display: none;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .why-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .process-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-box {
+                flex-direction: column;
+            }
+
+            .stats-inner {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <div class="nav-inner">
+            <div class="nav-logo"><img src="JJ Logistics-01.jpg" alt="JJ Logistics Logo" style="height: 44px; width: auto; display: block;" /></div>
+            <ul class="nav-links">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#how">How It Works</a></li>
+                <li><a href="#why">Coverage</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+            </ul>
+            <div class="nav-right">
+                <a href="tel:+17876396678" class="nav-phone">📞 (787) 639-6678</a>
+                <a href="https://wa.me/17876396678" class="nav-cta" target="_blank">Get Help on WhatsApp</a>
             </div>
-            <span class="font-bold text-xl text-slate-900 tracking-tight">Mechanic<span class="text-indigo-600">Now</span></span>
-          </div>
-          
-          <div class="hidden md:flex items-center space-x-8">
-            <a href="#services" class="text-slate-600 hover:text-indigo-600 font-medium transition-colors">Services</a>
-            <a href="#how-it-works" class="text-slate-600 hover:text-indigo-600 font-medium transition-colors">How it Works</a>
-            <a href="#reviews" class="text-slate-600 hover:text-indigo-600 font-medium transition-colors">Reviews</a>
-            <a href="#contact" class="bg-indigo-600 text-white px-5 py-2.5 rounded-xl font-medium hover:bg-indigo-700 transition-all shadow-lg shadow-indigo-200 hover:shadow-indigo-300 active:scale-95">
-              Book Now
-            </a>
-          </div>
-
-          <div class="md:hidden flex items-center">
-            <button id="mobile-menu-btn" class="text-slate-600 hover:text-indigo-600 p-2">
-              <i data-lucide="menu" class="h-6 w-6"></i>
-            </button>
-          </div>
         </div>
-      </div>
-
-      <!-- Mobile menu -->
-      <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-100 absolute w-full shadow-lg">
-        <div class="px-4 pt-2 pb-6 space-y-2">
-          <a href="#services" class="block px-3 py-3 rounded-lg text-base font-medium text-slate-600 hover:bg-slate-50 hover:text-indigo-600">Services</a>
-          <a href="#how-it-works" class="block px-3 py-3 rounded-lg text-base font-medium text-slate-600 hover:bg-slate-50 hover:text-indigo-600">How it Works</a>
-          <a href="#reviews" class="block px-3 py-3 rounded-lg text-base font-medium text-slate-600 hover:bg-slate-50 hover:text-indigo-600">Reviews</a>
-          <a href="#contact" class="block w-full mt-4 bg-indigo-600 text-white px-5 py-3 rounded-xl font-medium hover:bg-indigo-700 shadow-lg shadow-indigo-200 text-center">
-            Book Appointment
-          </a>
-        </div>
-      </div>
     </nav>
 
-    <!-- Hero -->
-    <section class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden bg-slate-50">
-      <div class="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div class="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
-          <div>
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-700 text-sm font-medium mb-6">
-              <span class="relative flex h-2 w-2">
-                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
-                <span class="relative inline-flex rounded-full h-2 w-2 bg-indigo-500"></span>
-              </span>
-              Available for same-day service
-            </div>
-            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-slate-900 leading-[1.1] tracking-tight mb-6">
-              Expert Car Repair, <br/>
-              <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-violet-600">Right in Your Driveway.</span>
-            </h1>
-            <p class="text-lg text-slate-600 mb-8 max-w-lg leading-relaxed">
-              Skip the repair shop waiting room. Our certified mechanics come to your home or office to fix your car while you get on with your day.
-            </p>
-            <div class="flex flex-col sm:flex-row gap-4">
-              <a href="#contact" class="bg-indigo-600 text-white px-8 py-4 rounded-xl font-semibold hover:bg-indigo-700 transition-all shadow-xl shadow-indigo-200 hover:shadow-indigo-300 hover:-translate-y-1 flex items-center justify-center gap-2">
-                Get a Free Quote <i data-lucide="arrow-right" class="h-5 w-5"></i>
-              </a>
-              <a href="tel:5551234567" class="bg-white text-slate-700 border border-slate-200 px-8 py-4 rounded-xl font-semibold hover:bg-slate-50 transition-all hover:border-slate-300 flex items-center justify-center gap-2">
-                <i data-lucide="phone" class="h-5 w-5 text-slate-400"></i> (555) 123-4567
-              </a>
-            </div>
-            <div class="mt-10 flex items-center gap-6 text-sm text-slate-500 font-medium">
-              <div class="flex items-center gap-2">
-                <i data-lucide="check-circle" class="h-5 w-5 text-emerald-500"></i> Certified Pros
-              </div>
-              <div class="flex items-center gap-2">
-                <i data-lucide="check-circle" class="h-5 w-5 text-emerald-500"></i> 12-Month Warranty
-              </div>
-              <div class="flex items-center gap-2">
-                <i data-lucide="check-circle" class="h-5 w-5 text-emerald-500"></i> Upfront Pricing
-              </div>
-            </div>
-          </div>
-          
-          <div class="relative">
-            <div class="absolute -inset-4 bg-gradient-to-r from-indigo-500 to-violet-500 rounded-3xl blur-2xl opacity-20"></div>
-            <img 
-              src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?q=80&w=1000&auto=format&fit=crop" 
-              alt="Mechanic working on car" 
-              class="relative rounded-2xl shadow-2xl border border-white/20 w-full object-cover aspect-[4/3]"
-              referrerpolicy="no-referrer"
-            />
-            
-            <!-- Floating Card -->
-            <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-xl shadow-xl border border-slate-100 max-w-xs hidden sm:block">
-              <div class="flex items-center gap-3 mb-2">
-                <div class="bg-emerald-100 p-2 rounded-full">
-                  <i data-lucide="shield" class="h-5 w-5 text-emerald-600"></i>
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="hero-bg-circle c1"></div>
+        <div class="hero-bg-circle c2"></div>
+        <div class="hero-inner">
+            <div>
+                <div class="hero-badge">
+                    <div class="pulse-dot"></div>
+                    Available Now — 24/7 Dispatch
                 </div>
-                <div>
-                  <p class="text-xs text-slate-500 font-semibold uppercase tracking-wider">Warranty Included</p>
-                  <p class="font-bold text-slate-900">12 Months / 12k Miles</p>
+                <h1>
+                    Your Truck Breaks.<br>
+                    <span class="accent line2">We Show Up.</span>
+                </h1>
+                <p class="hero-desc">
+                    Mobile mechanic specialists in semi truck and commercial vehicle repair — highway, rest stop, or job
+                    site. We come to you in 45 minutes or less.
+                </p>
+                <div class="hero-actions">
+                    <a href="tel:+17876396678" class="btn-primary">📞 Call (787) 639-6678</a>
+                    <a href="#services" class="btn-outline">See All Services</a>
                 </div>
-              </div>
+                <div class="hero-trust">
+                    <div class="trust-item"><span class="icon">✅</span> ASE Certified</div>
+                    <div class="trust-divider"></div>
+                    <div class="trust-item"><span class="icon">🛡️</span> Fully Insured</div>
+                    <div class="trust-divider"></div>
+                    <div class="trust-item"><span class="icon">🔁</span> 90-Day Warranty</div>
+                    <div class="trust-divider"></div>
+                    <div class="trust-item"><span class="icon">⭐</span> 4.9 / 5 Rating</div>
+                </div>
             </div>
-          </div>
+
+            <!-- HERO CARD VISUAL -->
+            <div class="hero-visual">
+                <div class="hero-card-main">
+                    <div class="card-label">🚛 Unit #4821 — Active Dispatch</div>
+                    <!-- Realistic truck photo -->
+                    <div class="truck-svg-wrap">
+                        <img src="hero_truck.png" alt="Realistic Truck Repair" />
+                    </div>
+                </div>
+                <!-- Floating dispatch card -->
+                <div class="dispatch-card">
+                    <div class="dispatch-icon">🔧</div>
+                    <div>
+                        <div class="dispatch-label">Nearest Technician</div>
+                        <div class="dispatch-val">Mike T. — 12 mi away</div>
+                    </div>
+                </div>
+                <!-- ETA card -->
+                <div class="eta-card">
+                    <div class="eta-num">38<small style="font-size:1rem">m</small></div>
+                    <div class="eta-label">Est. Arrival</div>
+                </div>
+            </div>
         </div>
-      </div>
     </section>
 
-    <!-- Services -->
-    <section id="services" class="py-20 bg-white">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-3xl mx-auto mb-16">
-          <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Professional Services at Your Doorstep</h2>
-          <p class="text-lg text-slate-600">We handle 85% of car repairs right in your driveway. No towing, no waiting rooms, no hassle.</p>
+    <!-- STATS STRIP -->
+    <div class="stats-strip">
+        <div class="stats-inner">
+            <div class="stat-block">
+                <div class="stat-n">45<span>min</span></div>
+                <div class="stat-d">Avg Response Time</div>
+            </div>
+            <div class="stat-block">
+                <div class="stat-n">1,<span>200</span>+</div>
+                <div class="stat-d">Trucks Repaired</div>
+            </div>
+            <div class="stat-block">
+                <div class="stat-n">100<span>mi</span></div>
+                <div class="stat-d">Service Radius</div>
+            </div>
+            <div class="stat-block">
+                <div class="stat-n">4.<span>9</span>★</div>
+                <div class="stat-d">Average Rating</div>
+            </div>
         </div>
-        
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          <!-- Service Items -->
-          <!-- 1 -->
-          <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
-            <div class="h-12 w-12 bg-indigo-50 rounded-xl flex items-center justify-center mb-6 text-indigo-600">
-              <i data-lucide="wrench" class="h-6 w-6"></i>
+    </div>
+
+    <!-- SERVICES -->
+    <section class="section services-bg" id="services">
+        <div class="section-inner">
+            <div class="section-tag">⚙️ What We Fix</div>
+            <h2>Roadside Truck Repair,<br><span class="accent">Done Right</span></h2>
+            <p class="section-sub">From engine diagnostics to blown tires, we handle it all — on the spot, with the
+                parts already on our truck.</p>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="svc-icon">🔧</div>
+                    <h3>Engine Diagnostics & Repair</h3>
+                    <p>Full scan tool diagnostics on Cummins, Detroit, CAT, Paccar, and Volvo engines. Injectors,
+                        turbos, EGR, and more handled roadside.</p>
+                </div>
+                <div class="service-card">
+                    <div class="svc-icon">🛑</div>
+                    <h3>Air Brakes & ABS</h3>
+                    <p>Brake chambers, slack adjusters, air lines, and ABS sensor replacement. We won't let you roll
+                        until it's DOT-safe.</p>
+                </div>
+                <div class="service-card">
+                    <div class="svc-icon">🔩</div>
+                    <h3>Tire & Wheel Service</h3>
+                    <p>Roadside blowout response, tire changes, dual mounting, and rim inspection. We stock common Class
+                        7 & 8 commercial sizes.</p>
+                </div>
+                <div class="service-card">
+                    <div class="svc-icon">⚡</div>
+                    <h3>Electrical & Lighting</h3>
+                    <p>Alternator, charging system, wiring harness, ECM diagnostics, and all DOT lighting. Professional
+                        scan tools to trace faults fast.</p>
+                </div>
+                <div class="service-card">
+                    <div class="svc-icon">🌡️</div>
+                    <h3>Cooling System</h3>
+                    <p>Radiator repairs, hose replacements, coolant flushes, and thermostat service. Stop overheating
+                        before it becomes catastrophic.</p>
+                </div>
+                <div class="service-card">
+                    <div class="svc-icon">📋</div>
+                    <h3>DOT Roadside Inspections</h3>
+                    <p>Inspection assistance, violation corrections, and compliance support. We get you back compliant
+                        and moving — fast.</p>
+                </div>
             </div>
-            <h3 class="text-xl font-bold text-slate-900 mb-2">Oil Change & Filter</h3>
-            <p class="text-slate-500 mb-4 leading-relaxed">Full synthetic or conventional oil change including new filter and multi-point inspection.</p>
-            <div class="flex items-center justify-between pt-4 border-t border-slate-50">
-              <span class="text-sm font-medium text-slate-400">Starting at</span>
-              <span class="text-lg font-bold text-slate-900">$89</span>
-            </div>
-          </div>
-          <!-- 2 -->
-          <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
-            <div class="h-12 w-12 bg-indigo-50 rounded-xl flex items-center justify-center mb-6 text-indigo-600">
-              <i data-lucide="car" class="h-6 w-6"></i>
-            </div>
-            <h3 class="text-xl font-bold text-slate-900 mb-2">Brake Services</h3>
-            <p class="text-slate-500 mb-4 leading-relaxed">Brake pad replacement, rotor resurfacing or replacement, and fluid flush.</p>
-            <div class="flex items-center justify-between pt-4 border-t border-slate-50">
-              <span class="text-sm font-medium text-slate-400">Starting at</span>
-              <span class="text-lg font-bold text-slate-900">$149</span>
-            </div>
-          </div>
-          <!-- 3 -->
-          <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
-            <div class="h-12 w-12 bg-indigo-50 rounded-xl flex items-center justify-center mb-6 text-indigo-600">
-              <i data-lucide="clock" class="h-6 w-6"></i>
-            </div>
-            <h3 class="text-xl font-bold text-slate-900 mb-2">Battery Replacement</h3>
-            <p class="text-slate-500 mb-4 leading-relaxed">Testing and replacement of car battery with disposal of the old one.</p>
-            <div class="flex items-center justify-between pt-4 border-t border-slate-50">
-              <span class="text-sm font-medium text-slate-400">Starting at</span>
-              <span class="text-lg font-bold text-slate-900">$129</span>
-            </div>
-          </div>
-          <!-- 4 -->
-          <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
-            <div class="h-12 w-12 bg-indigo-50 rounded-xl flex items-center justify-center mb-6 text-indigo-600">
-              <i data-lucide="check-circle" class="h-6 w-6"></i>
-            </div>
-            <h3 class="text-xl font-bold text-slate-900 mb-2">Diagnostic</h3>
-            <p class="text-slate-500 mb-4 leading-relaxed">Computerized engine diagnostic to identify check engine lights and other issues.</p>
-            <div class="flex items-center justify-between pt-4 border-t border-slate-50">
-              <span class="text-sm font-medium text-slate-400">Starting at</span>
-              <span class="text-lg font-bold text-slate-900">$99</span>
-            </div>
-          </div>
-          <!-- 5 -->
-          <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
-            <div class="h-12 w-12 bg-indigo-50 rounded-xl flex items-center justify-center mb-6 text-indigo-600">
-              <i data-lucide="shield" class="h-6 w-6"></i>
-            </div>
-            <h3 class="text-xl font-bold text-slate-900 mb-2">Pre-Purchase Inspection</h3>
-            <p class="text-slate-500 mb-4 leading-relaxed">Comprehensive inspection of a used vehicle before you buy it.</p>
-            <div class="flex items-center justify-between pt-4 border-t border-slate-50">
-              <span class="text-sm font-medium text-slate-400">Starting at</span>
-              <span class="text-lg font-bold text-slate-900">$199</span>
-            </div>
-          </div>
-          <!-- 6 -->
-          <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
-            <div class="h-12 w-12 bg-indigo-50 rounded-xl flex items-center justify-center mb-6 text-indigo-600">
-              <i data-lucide="map-pin" class="h-6 w-6"></i>
-            </div>
-            <h3 class="text-xl font-bold text-slate-900 mb-2">Starter & Alternator</h3>
-            <p class="text-slate-500 mb-4 leading-relaxed">Diagnosis and replacement of starting and charging system components.</p>
-            <div class="flex items-center justify-between pt-4 border-t border-slate-50">
-              <span class="text-sm font-medium text-slate-400">Starting at</span>
-              <span class="text-lg font-bold text-slate-900">$249</span>
-            </div>
-          </div>
         </div>
-        
-        <div class="mt-12 text-center">
-          <button class="inline-flex items-center gap-2 text-indigo-600 font-semibold hover:text-indigo-700 transition-colors">
-            View all services <i data-lucide="arrow-right" class="h-4 w-4"></i>
-          </button>
-        </div>
-      </div>
     </section>
 
-    <!-- How It Works -->
-    <section id="how-it-works" class="py-20 bg-slate-900 text-white">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid lg:grid-cols-2 gap-16 items-center">
-          <div>
-            <h2 class="text-3xl md:text-4xl font-bold mb-6">Car Repair Made Simple</h2>
-            <p class="text-slate-400 text-lg mb-12 leading-relaxed">
-              We've reimagined the auto repair experience to be transparent, convenient, and customer-focused. No more mystery pricing or days without your car.
-            </p>
-            
-            <div class="space-y-10">
-              <div class="flex gap-6">
-                <div class="flex-shrink-0 w-12 h-12 rounded-full border border-slate-700 flex items-center justify-center font-mono text-indigo-400 font-bold text-lg">01</div>
-                <div>
-                  <h3 class="text-xl font-bold mb-2">Get a Quote</h3>
-                  <p class="text-slate-400 leading-relaxed">Tell us what's wrong or what service you need. We'll give you a transparent, upfront price instantly.</p>
+    <!-- HOW IT WORKS -->
+    <section class="section" id="how">
+        <div class="section-inner">
+            <div class="section-tag orange">🛣️ Simple Process</div>
+            <h2>From Your Call to<br><span class="accent">Back on the Road</span></h2>
+            <div class="process-grid">
+                <div class="process-connector"></div>
+                <div class="process-step">
+                    <div class="step-circle">1</div>
+                    <h4>Call or Text Us</h4>
+                    <p>Give us your location, truck details, and the issue. We dispatch the nearest tech immediately.
+                    </p>
                 </div>
-              </div>
-              <div class="flex gap-6">
-                <div class="flex-shrink-0 w-12 h-12 rounded-full border border-slate-700 flex items-center justify-center font-mono text-indigo-400 font-bold text-lg">02</div>
-                <div>
-                  <h3 class="text-xl font-bold mb-2">Book an Appointment</h3>
-                  <p class="text-slate-400 leading-relaxed">Choose a time and location that works for you. We come to your home or office, 7 days a week.</p>
+                <div class="process-step">
+                    <div class="step-circle">2</div>
+                    <h4>Tech Is Dispatched</h4>
+                    <p>You receive a text with ETA and a live GPS tracking link. No guessing when we arrive.</p>
                 </div>
-              </div>
-              <div class="flex gap-6">
-                <div class="flex-shrink-0 w-12 h-12 rounded-full border border-slate-700 flex items-center justify-center font-mono text-indigo-400 font-bold text-lg">03</div>
-                <div>
-                  <h3 class="text-xl font-bold mb-2">Get Back on the Road</h3>
-                  <p class="text-slate-400 leading-relaxed">Our mechanic arrives fully equipped to fix your car. You pay only after the work is done.</p>
+                <div class="process-step">
+                    <div class="step-circle">3</div>
+                    <h4>On-Site Diagnosis</h4>
+                    <p>We diagnose the issue on the spot with professional tools and make the repair immediately.</p>
                 </div>
-              </div>
+                <div class="process-step">
+                    <div class="step-circle">4</div>
+                    <h4>Rolling Again</h4>
+                    <p>Digital invoice, 90-day warranty, and you're back hauling. Most repairs are same-visit.</p>
+                </div>
             </div>
-          </div>
-          
-          <div class="relative">
-            <div class="absolute inset-0 bg-indigo-600 blur-3xl opacity-20 rounded-full"></div>
-            <img 
-              src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?q=80&w=1000&auto=format&fit=crop" 
-              alt="Mechanic checking engine" 
-              class="relative rounded-2xl shadow-2xl border border-slate-700 w-full"
-              referrerpolicy="no-referrer"
-            />
-          </div>
         </div>
-      </div>
     </section>
 
-    <!-- Testimonials -->
-    <section id="reviews" class="py-20 bg-slate-50">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-16">
-          <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Trusted by Thousands</h2>
-          <div class="flex items-center justify-center gap-2 mb-4">
-            <div class="flex text-yellow-400">
-              <i data-lucide="star" class="h-5 w-5 fill-current"></i>
-              <i data-lucide="star" class="h-5 w-5 fill-current"></i>
-              <i data-lucide="star" class="h-5 w-5 fill-current"></i>
-              <i data-lucide="star" class="h-5 w-5 fill-current"></i>
-              <i data-lucide="star" class="h-5 w-5 fill-current"></i>
+    <!-- WHY US -->
+    <section class="section" id="why" style="background: var(--off);">
+        <div class="section-inner">
+            <div class="section-tag green">✅ Why JJ Logistics</div>
+            <h2>Built for the<br><span class="accent">Long Haul</span></h2>
+            <div class="why-grid">
+                <div class="why-list">
+                    <div class="why-row">
+                        <div class="why-icon-box">⏱️</div>
+                        <div>
+                            <h4>45-Minute Response Time</h4>
+                            <p>Our average dispatch-to-arrival is 45 minutes within our service area. No waiting on the
+                                shoulder for hours.</p>
+                        </div>
+                    </div>
+                    <div class="why-row">
+                        <div class="why-icon-box">🚚</div>
+                        <div>
+                            <h4>Fully Stocked Service Truck</h4>
+                            <p>We carry parts, tools, and diagnostic equipment for same-visit repairs — not just a
+                                diagnosis and a tow.</p>
+                        </div>
+                    </div>
+                    <div class="why-row">
+                        <div class="why-icon-box">📲</div>
+                        <div>
+                            <h4>Real-Time GPS Tracking</h4>
+                            <p>Once dispatched you get a live tracking link. Know exactly when we arrive — no mystery
+                                ETAs.</p>
+                        </div>
+                    </div>
+                    <div class="why-row">
+                        <div class="why-icon-box">🏅</div>
+                        <div>
+                            <h4>ASE-Certified Technicians</h4>
+                            <p>Certified mechanics with commercial vehicle experience. Every repair backed by a 90-day
+                                warranty.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="coverage-panel">
+                    <h3>📍 Service Coverage Area</h3>
+                    <p class="desc">Primary corridors we patrol 24/7, based out of Allentown, PA.</p>
+                    <div class="route-list">
+                        <div class="route-item">
+                            <span class="route-badge primary">Primary</span>
+                            <span class="route-name">I-78 Corridor</span>
+                            <span class="route-time">~35 min avg</span>
+                        </div>
+                        <div class="route-item">
+                            <span class="route-badge primary">Primary</span>
+                            <span class="route-name">I-476 / PA Turnpike</span>
+                            <span class="route-time">~40 min avg</span>
+                        </div>
+                        <div class="route-item">
+                            <span class="route-badge ext">Extended</span>
+                            <span class="route-name">Route 222 N/S</span>
+                            <span class="route-time">~55 min avg</span>
+                        </div>
+                        <div class="route-item">
+                            <span class="route-badge ext">Extended</span>
+                            <span class="route-name">I-287 NJ Border</span>
+                            <span class="route-time">~65 min avg</span>
+                        </div>
+                    </div>
+                    <p class="radius-badge">100-mile service radius — call us even outside our primary zone.</p>
+                </div>
             </div>
-            <span class="font-bold text-slate-900">4.9/5</span>
-            <span class="text-slate-500">(2,000+ reviews)</span>
-          </div>
         </div>
-
-        <div class="grid md:grid-cols-3 gap-8">
-          <!-- Review 1 -->
-          <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
-            <div class="flex text-yellow-400 mb-4">
-              <i data-lucide="star" class="h-4 w-4 fill-current"></i>
-              <i data-lucide="star" class="h-4 w-4 fill-current"></i>
-              <i data-lucide="star" class="h-4 w-4 fill-current"></i>
-              <i data-lucide="star" class="h-4 w-4 fill-current"></i>
-              <i data-lucide="star" class="h-4 w-4 fill-current"></i>
-            </div>
-            <p class="text-slate-600 mb-6 leading-relaxed">"Absolute lifesaver! My car wouldn't start and I had to pick up kids. They came within 2 hours and fixed the starter right in my driveway."</p>
-            <div class="flex items-center gap-4">
-              <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Sarah Johnson" class="w-10 h-10 rounded-full object-cover" referrerpolicy="no-referrer" />
-              <div>
-                <p class="font-bold text-slate-900 text-sm">Sarah Johnson</p>
-                <p class="text-slate-400 text-xs">Busy Mom</p>
-              </div>
-            </div>
-          </div>
-          <!-- Review 2 -->
-          <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
-            <div class="flex text-yellow-400 mb-4">
-               <i data-lucide="star" class="h-4 w-4 fill-current"></i>
-               <i data-lucide="star" class="h-4 w-4 fill-current"></i>
-               <i data-lucide="star" class="h-4 w-4 fill-current"></i>
-               <i data-lucide="star" class="h-4 w-4 fill-current"></i>
-               <i data-lucide="star" class="h-4 w-4 fill-current"></i>
-            </div>
-            <p class="text-slate-600 mb-6 leading-relaxed">"The transparency is refreshing. The mechanic showed me exactly what was wrong and the price was exactly what was quoted online."</p>
-            <div class="flex items-center gap-4">
-              <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Michael Chen" class="w-10 h-10 rounded-full object-cover" referrerpolicy="no-referrer" />
-              <div>
-                <p class="font-bold text-slate-900 text-sm">Michael Chen</p>
-                <p class="text-slate-400 text-xs">Software Engineer</p>
-              </div>
-            </div>
-          </div>
-          <!-- Review 3 -->
-          <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
-            <div class="flex text-yellow-400 mb-4">
-               <i data-lucide="star" class="h-4 w-4 fill-current"></i>
-               <i data-lucide="star" class="h-4 w-4 fill-current"></i>
-               <i data-lucide="star" class="h-4 w-4 fill-current"></i>
-               <i data-lucide="star" class="h-4 w-4 fill-current"></i>
-               <i data-lucide="star" class="h-4 w-4 fill-current"></i>
-            </div>
-            <p class="text-slate-600 mb-6 leading-relaxed">"I use my car for work every day. Being able to get an oil change while I was showing a house saved me so much time. Highly recommend!"</p>
-            <div class="flex items-center gap-4">
-              <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Jessica Williams" class="w-10 h-10 rounded-full object-cover" referrerpolicy="no-referrer" />
-              <div>
-                <p class="font-bold text-slate-900 text-sm">Jessica Williams</p>
-                <p class="text-slate-400 text-xs">Real Estate Agent</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="py-20 bg-white relative overflow-hidden">
-      <div class="absolute top-0 left-0 w-full h-full bg-slate-50 skew-y-3 origin-top-left -z-10"></div>
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid lg:grid-cols-2 gap-16">
-          <div>
-            <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-6">Ready to get back on the road?</h2>
-            <p class="text-lg text-slate-600 mb-8">
-              Fill out the form to request a quote or schedule an appointment. We'll get back to you within 15 minutes during business hours.
-            </p>
-            
-            <div class="space-y-6">
-              <div class="flex items-start gap-4">
-                <div class="bg-indigo-100 p-3 rounded-lg text-indigo-600">
-                  <i data-lucide="phone" class="h-6 w-6"></i>
+    <!-- TESTIMONIALS -->
+    <section class="section reviews-bg" id="reviews">
+        <div class="section-inner">
+            <div class="section-tag">⭐ Real Drivers</div>
+            <h2>Don't Take Our<br><span class="accent">Word For It</span></h2>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <p>Blew an air line on I-78 at 2 AM. These guys were on-site in 38 minutes and had me rolling in
+                        under an hour. Absolute lifesavers — saved my whole load.</p>
+                    <div class="reviewer">
+                        <div class="rev-avatar">MR</div>
+                        <div>
+                            <div class="rev-name">Mike R.</div>
+                            <div class="rev-role">Owner-Operator, Class 8</div>
+                        </div>
+                    </div>
                 </div>
-                <div>
-                  <h3 class="font-bold text-slate-900">Call or Text Us</h3>
-                  <p class="text-slate-600">(555) 123-4567</p>
-                  <p class="text-sm text-slate-500">Mon-Sun: 7am - 8pm</p>
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <p>Our fleet has been using JJ Logistics for six months. Response is always fast, pricing is fair, and
+                        the techs know Cummins engines inside and out. Our go-to team.</p>
+                    <div class="reviewer">
+                        <div class="rev-avatar">TF</div>
+                        <div>
+                            <div class="rev-name">T. Flores</div>
+                            <div class="rev-role">Fleet Manager — 14 trucks</div>
+                        </div>
+                    </div>
                 </div>
-              </div>
-              
-              <div class="flex items-start gap-4">
-                <div class="bg-indigo-100 p-3 rounded-lg text-indigo-600">
-                  <i data-lucide="map-pin" class="h-6 w-6"></i>
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <p>Got a DOT roadside check with a brake issue. JJ Logistics was there in under an hour, fixed it, and
+                        gave me the paperwork to show the inspector. Pure professionals.</p>
+                    <div class="reviewer">
+                        <div class="rev-avatar">DK</div>
+                        <div>
+                            <div class="rev-name">Dmitri K.</div>
+                            <div class="rev-role">Independent Hauler</div>
+                        </div>
+                    </div>
                 </div>
-                <div>
-                  <h3 class="font-bold text-slate-900">Service Area</h3>
-                  <p class="text-slate-600">Greater Metro Area & Suburbs</p>
-                  <p class="text-sm text-slate-500">We come to your home or office</p>
-                </div>
-              </div>
             </div>
-          </div>
-
-          <div class="bg-white p-8 rounded-2xl shadow-xl border border-slate-100">
-            <form class="space-y-4" onsubmit="event.preventDefault()">
-              <div class="grid grid-cols-2 gap-4">
-                <div>
-                  <label class="block text-sm font-medium text-slate-700 mb-1">First Name</label>
-                  <input type="text" class="w-full px-4 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all" placeholder="John" />
-                </div>
-                <div>
-                  <label class="block text-sm font-medium text-slate-700 mb-1">Last Name</label>
-                  <input type="text" class="w-full px-4 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all" placeholder="Doe" />
-                </div>
-              </div>
-              
-              <div>
-                <label class="block text-sm font-medium text-slate-700 mb-1">Phone Number</label>
-                <input type="tel" class="w-full px-4 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all" placeholder="(555) 123-4567" />
-              </div>
-
-              <div>
-                <label class="block text-sm font-medium text-slate-700 mb-1">Vehicle Info</label>
-                <input type="text" class="w-full px-4 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all" placeholder="Year, Make, Model (e.g. 2018 Honda Civic)" />
-              </div>
-
-              <div>
-                <label class="block text-sm font-medium text-slate-700 mb-1">Service Needed</label>
-                <textarea class="w-full px-4 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all h-24 resize-none" placeholder="Describe the issue or service needed..."></textarea>
-              </div>
-
-              <button class="w-full bg-indigo-600 text-white py-3 rounded-xl font-bold hover:bg-indigo-700 transition-all shadow-lg shadow-indigo-200">
-                Request Appointment
-              </button>
-              <p class="text-xs text-center text-slate-400 mt-4">
-                No payment required until service is complete.
-              </p>
-            </form>
-          </div>
         </div>
-      </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="bg-slate-900 text-slate-300 py-12 border-t border-slate-800">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid md:grid-cols-4 gap-8 mb-8">
-          <div class="col-span-1 md:col-span-1">
-            <div class="flex items-center gap-2 mb-4">
-              <div class="bg-indigo-600 p-1.5 rounded-lg">
-                <i data-lucide="wrench" class="h-5 w-5 text-white"></i>
-              </div>
-              <span class="font-bold text-xl text-white tracking-tight">Mechanic<span class="text-indigo-500">Now</span></span>
+    <!-- CTA -->
+    <section class="cta-section" id="contact">
+        <div class="cta-box">
+            <div class="cta-text">
+                <div class="cta-tag">📞 24/7 Dispatch</div>
+                <h2>Truck Down?<br>We're Already Moving.</h2>
+                <p>Call or text anytime — a real person picks up every time.</p>
             </div>
-            <p class="text-sm text-slate-400 leading-relaxed">
-              Modern mobile auto repair service bringing the shop to you. Licensed, insured, and certified mechanics.
-            </p>
-          </div>
-          
-          <div>
-            <h4 class="text-white font-bold mb-4">Services</h4>
-            <ul class="space-y-2 text-sm">
-              <li><a href="#" class="hover:text-indigo-400 transition-colors">Oil Change</a></li>
-              <li><a href="#" class="hover:text-indigo-400 transition-colors">Brakes</a></li>
-              <li><a href="#" class="hover:text-indigo-400 transition-colors">Diagnostics</a></li>
-              <li><a href="#" class="hover:text-indigo-400 transition-colors">Battery</a></li>
-            </ul>
-          </div>
-          
-          <div>
-            <h4 class="text-white font-bold mb-4">Company</h4>
-            <ul class="space-y-2 text-sm">
-              <li><a href="#" class="hover:text-indigo-400 transition-colors">About Us</a></li>
-              <li><a href="#" class="hover:text-indigo-400 transition-colors">Careers</a></li>
-              <li><a href="#" class="hover:text-indigo-400 transition-colors">Privacy Policy</a></li>
-              <li><a href="#" class="hover:text-indigo-400 transition-colors">Terms of Service</a></li>
-            </ul>
-          </div>
-          
-          <div>
-            <h4 class="text-white font-bold mb-4">Contact</h4>
-            <ul class="space-y-2 text-sm">
-              <li class="flex items-center gap-2"><i data-lucide="phone" class="h-4 w-4"></i> (555) 123-4567</li>
-              <li class="flex items-center gap-2"><i data-lucide="map-pin" class="h-4 w-4"></i> Serving Greater Metro Area</li>
-              <li class="flex items-center gap-2"><i data-lucide="clock" class="h-4 w-4"></i> Mon-Sun: 7am - 8pm</li>
-            </ul>
-          </div>
+            <div class="cta-actions">
+                <a href="tel:+17876396678" class="cta-phone-btn">📞 (787) 639-6678</a>
+                <a href="sms:+17876396678" class="cta-text-btn">💬 Text Us</a>
+            </div>
         </div>
-        
-        <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p class="text-sm text-slate-500">© 2025 MechanicNow. All rights reserved.</p>
-          <div class="flex gap-4">
-            <div class="w-8 h-8 bg-slate-800 rounded-full flex items-center justify-center hover:bg-indigo-600 transition-colors cursor-pointer">
-              <span class="font-bold text-xs">FB</span>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand-name"><img src="JJ Logistics-01.jpg" alt="JJ Logistics Logo" style="height: 50px; width: auto; display: block;" /></div>
+                    <p class="footer-tagline">Mobile truck repair specialists serving the PA/NJ corridor. We go where
+                        the trucks go — 24 hours, 365 days a year.</p>
+                    <div class="cert-badges">
+                        <span class="cert-badge">ASE Certified</span>
+                        <span class="cert-badge">FMCSA Compliant</span>
+                        <span class="cert-badge">Insured</span>
+                        <span class="cert-badge">DOT #1234567</span>
+                    </div>
+                </div>
+                <div>
+                    <h5>Services</h5>
+                    <ul>
+                        <li><a href="#">Engine Repair</a></li>
+                        <li><a href="#">Air Brakes</a></li>
+                        <li><a href="#">Tire Service</a></li>
+                        <li><a href="#">Electrical</a></li>
+                        <li><a href="#">Cooling System</a></li>
+                        <li><a href="#">DOT Inspections</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5>Company</h5>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Fleet Accounts</a></li>
+                        <li><a href="#">Service Area</a></li>
+                        <li><a href="#">Reviews</a></li>
+                        <li><a href="#">Careers</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5>Contact</h5>
+                    <div class="contact-line">
+                        <span class="ci">📞</span>
+                        <p><strong>(787) 639-6678</strong><br>Available 24/7</p>
+                    </div>
+                    <div class="contact-line">
+                        <span class="ci">📧</span>
+                        <p>dispatch@jjlogistics.com</p>
+                    </div>
+                    <div class="contact-line">
+                        <span class="ci">📍</span>
+                        <p>Based in Allentown, PA<br>100-mile service radius</p>
+                    </div>
+                    <div class="contact-line">
+                        <span class="ci">🕐</span>
+                        <p>Mon–Sun: 24 hours<br>No appointment needed</p>
+                    </div>
+                </div>
             </div>
-            <div class="w-8 h-8 bg-slate-800 rounded-full flex items-center justify-center hover:bg-indigo-600 transition-colors cursor-pointer">
-              <span class="font-bold text-xs">IG</span>
+            <div class="footer-bottom">
+                <span>© 2026 JJ Logistics. All rights reserved.</span>
+                <span>Licensed · Bonded · Insured</span>
             </div>
-            <div class="w-8 h-8 bg-slate-800 rounded-full flex items-center justify-center hover:bg-indigo-600 transition-colors cursor-pointer">
-              <span class="font-bold text-xs">TW</span>
-            </div>
-          </div>
         </div>
-      </div>
     </footer>
 
-    <script type="module" src="/src/main.tsx"></script>
-    <script>
-      // Initialize Lucide icons
-      lucide.createIcons();
+    <!-- MOBILE STICKY CTA -->
+    <a href="tel:+17876396678" class="mobile-sticky-cta">
+        📞 Tap to Call: (787) 639-6678
+    </a>
 
-      // Mobile Menu Toggle
-      const btn = document.getElementById('mobile-menu-btn');
-      const menu = document.getElementById('mobile-menu');
-      const icon = btn.querySelector('i');
+</body>
 
-      btn.addEventListener('click', () => {
-        menu.classList.toggle('hidden');
-        // Toggle icon between menu and x
-        if (menu.classList.contains('hidden')) {
-          icon.setAttribute('data-lucide', 'menu');
-        } else {
-          icon.setAttribute('data-lucide', 'x');
-        }
-        lucide.createIcons();
-      });
-    </script>
-  </body>
 </html>
